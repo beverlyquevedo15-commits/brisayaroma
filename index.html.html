@@ -1,0 +1,1778 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cafetería Brisa y Aroma · Coffee Cup Premium</title>
+<meta name="description" content="Cafetería Brisa y Aroma - Coffee Cup Premium. Café de origen guatemalteco, repostería artesanal y experiencias únicas en Guatemala. Zona 1 y Zona 9.">
+<meta property="og:title" content="Cafetería Brisa y Aroma · Coffee Cup Premium">
+<meta property="og:description" content="Más que café — una experiencia que nos conecta. Guatemala.">
+<meta property="og:url" content="https://www.brisayaroma.com.gt">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://www.brisayaroma.com.gt">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Josefin+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --cafe-espresso:  #2C1206;
+    --cafe-dark:      #4A1C08;
+    --cafe-brown:     #7B3F1A;
+    --cafe-amber:     #C4721A;
+    --cafe-gold:      #E8A940;
+    --cafe-cream:     #FAF3E8;
+    --cafe-latte:     #F0DEC4;
+    --cafe-milk:      #FDF8F0;
+    --rosa-vibrante:  #E8366A;
+    --rosa-suave:     #F472A8;
+    --verde-menta:    #3BAA7A;
+    --verde-claro:    #A8E6CF;
+    --amarillo:       #FFD93D;
+    --azul-cielo:     #4FC3F7;
+    --lila:           #B39DDB;
+    --text-dark:      #1A0A02;
+    --text-mid:       #4A2C10;
+    --text-light:     #7B5A3A;
+    --white:          #FFFFFF;
+    --shadow-warm:    0 8px 32px rgba(44,18,6,0.18);
+    --shadow-card:    0 4px 24px rgba(44,18,6,0.12);
+  }
+
+  *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Cormorant Garamond', serif;
+    background: var(--cafe-milk);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--cafe-cream); }
+  ::-webkit-scrollbar-thumb { background: var(--cafe-amber); border-radius: 3px; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 3rem;
+    height: 70px;
+    background: rgba(44,18,6,0.96);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 2px 20px rgba(44,18,6,0.4);
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--cafe-gold);
+    letter-spacing: .03em;
+  }
+
+  .nav-logo span { color: var(--rosa-vibrante); }
+
+  .nav-links {
+    display: flex; gap: 2rem; list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: .75rem;
+    font-weight: 600;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--cafe-latte);
+    text-decoration: none;
+    transition: color .25s;
+    position: relative;
+  }
+
+  .nav-links a::after {
+    content: '';
+    position: absolute; bottom: -3px; left: 0; right: 0;
+    height: 2px; background: var(--cafe-gold);
+    transform: scaleX(0); transition: transform .25s;
+  }
+
+  .nav-links a:hover { color: var(--cafe-gold); }
+  .nav-links a:hover::after { transform: scaleX(1); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(135deg, var(--cafe-espresso) 0%, var(--cafe-dark) 40%, #6B2D0E 100%);
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+    padding-top: 70px;
+  }
+
+  .hero-bg-pattern {
+    position: absolute; inset: 0;
+    background-image:
+      radial-gradient(circle at 20% 80%, rgba(232,169,64,.15) 0%, transparent 40%),
+      radial-gradient(circle at 80% 20%, rgba(232,54,106,.12) 0%, transparent 40%),
+      radial-gradient(circle at 50% 50%, rgba(196,114,26,.08) 0%, transparent 60%);
+  }
+
+  /* floating beans decoration */
+  .hero-beans {
+    position: absolute; inset: 0; pointer-events: none;
+  }
+
+  .bean {
+    position: absolute;
+    width: 12px; height: 18px;
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    background: var(--cafe-amber);
+    opacity: .15;
+    animation: floatBean linear infinite;
+  }
+
+  .bean::after {
+    content: '';
+    position: absolute; top: 50%; left: 50%;
+    width: 70%; height: 1px;
+    background: rgba(0,0,0,.3);
+    transform: translate(-50%,-50%) rotate(20deg);
+  }
+
+  @keyframes floatBean {
+    0%   { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+    10%  { opacity: .2; }
+    90%  { opacity: .15; }
+    100% { transform: translateY(-120px) rotate(360deg); opacity: 0; }
+  }
+
+  .hero-content {
+    position: relative; z-index: 2;
+    text-align: center;
+    padding: 2rem;
+    animation: heroFadeIn 1.2s ease forwards;
+  }
+
+  @keyframes heroFadeIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-badge {
+    display: inline-block;
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: .7rem;
+    font-weight: 700;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--cafe-gold);
+    border: 1px solid rgba(232,169,64,.4);
+    padding: .4rem 1.2rem;
+    border-radius: 99px;
+    margin-bottom: 1.5rem;
+    animation: heroFadeIn 1.2s .2s ease both;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 8vw, 6.5rem);
+    font-weight: 900;
+    line-height: 1;
+    color: var(--white);
+    margin-bottom: .3rem;
+    animation: heroFadeIn 1.2s .3s ease both;
+  }
+
+  .hero-title .accent { color: var(--cafe-gold); font-style: italic; }
+  .hero-title .line2 { color: var(--rosa-vibrante); }
+
+  .hero-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+    font-style: italic;
+    color: rgba(250,243,232,.7);
+    margin: 1rem 0 2.5rem;
+    animation: heroFadeIn 1.2s .5s ease both;
+  }
+
+  .hero-cta {
+    display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+    animation: heroFadeIn 1.2s .7s ease both;
+  }
+
+  .btn-primary {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: .8rem;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: .9rem 2.2rem;
+    background: var(--rosa-vibrante);
+    color: white;
+    border-radius: 4px;
+    border: none; cursor: pointer;
+    transition: all .3s;
+    box-shadow: 0 4px 20px rgba(232,54,106,.4);
+  }
+
+  .btn-primary:hover {
+    background: #C9215A;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(232,54,106,.5);
+  }
+
+  .btn-secondary {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: .8rem;
+    font-weight: 600;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: .9rem 2.2rem;
+    background: transparent;
+    color: var(--cafe-gold);
+    border: 1.5px solid var(--cafe-gold);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all .3s;
+  }
+
+  .btn-secondary:hover {
+    background: var(--cafe-gold);
+    color: var(--cafe-espresso);
+    transform: translateY(-2px);
+  }
+
+  .hero-scroll {
+    position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: .5rem;
+    animation: heroFadeIn 1.2s 1.2s ease both;
+  }
+
+  .hero-scroll span {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: .65rem;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    color: rgba(250,243,232,.5);
+  }
+
+  .scroll-line {
+    width: 1px; height: 40px;
+    background: linear-gradient(to bottom, rgba(232,169,64,.6), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+
+  @keyframes scrollPulse {
+    0%,100% { opacity: .4; transform: scaleY(1); }
+    50% { opacity: 1; transform: scaleY(1.2); }
+  }
+
+  /* ── SECTION SHARED ── */
+  section { padding: 6rem 0; }
+
+  .container { max-width: 1140px; margin: 0 auto; padding: 0 2rem; }
+
+  .section-label {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: .7rem;
+    font-weight: 700;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--rosa-vibrante);
+    margin-bottom: .6rem;
+    display: flex; align-items: center; gap: .6rem;
+  }
+
+  .section-label::before {
+    content: '';
+    display: block;
+    width: 28px; height: 2px;
+    background: var(--rosa-vibrante);
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--cafe-espresso);
+    margin-bottom: 1.2rem;
+  }
+
+  .section-title em { color: var(--cafe-amber); font-style: italic; }
+
+  .section-body {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: var(--text-light);
+    max-width: 640px;
+  }
+
+  /* ── INTRO STRIP ── */
+  .intro-strip {
+    background: var(--cafe-gold);
+    padding: 1.2rem 0;
+    overflow: hidden;
+  }
+
+  .strip-inner {
+    display: flex; gap: 3rem;
+    animation: stripScroll 20s linear infinite;
+    white-space: nowrap;
+  }
+
+  @keyframes stripScroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  .strip-item {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    color: var(--cafe-espresso);
+    flex-shrink: 0;
+  }
+
+  .strip-item::before { content: '☕  '; }
+
+  /* ── ABOUT ── */
+  .about { background: var(--cafe-milk); }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  .about-visual {
+    position: relative;
+  }
+
+  .about-card-main {
+    background: linear-gradient(135deg, var(--cafe-dark), var(--cafe-brown));
+    border-radius: 20px;
+    padding: 3rem 2.5rem;
+    color: white;
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--shadow-warm);
+  }
+
+  .about-card-main::before {
+    content: '"';
+    position: absolute; top: -1rem; left: 1.5rem;
+    font-family: 'Playfair Display', serif;
+    font-size: 10rem;
+    color: rgba(232,169,64,.15);
+    line-height: 1;
+  }
+
+  .about-card-main blockquote {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-style: italic;
+    line-height: 1.5;
+    position: relative; z-index: 1;
+    color: var(--cafe-latte);
+  }
+
+  .about-card-main .quote-author {
+    margin-top: 1.2rem;
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: .75rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--cafe-gold);
+  }
+
+  .about-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 1.2rem;
+  }
+
+  .stat-card {
+    background: var(--cafe-cream);
+    border-radius: 12px;
+    padding: 1.2rem;
+    text-align: center;
+    border: 1px solid rgba(196,114,26,.15);
+    transition: transform .25s, box-shadow .25s;
+  }
+
+  .stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-card);
+  }
+
+  .stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--cafe-amber);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: .65rem;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--text-light);
+    margin-top: .3rem;
+  }
+
+  /* ── MISSION / VISION ── */
+  .mv-section {
+    background: linear-gradient(160deg, #1A0A02 0%, #3D1A08 50%, #2C1206 100%);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .mv-section::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 30% 50%, rgba(232,169,64,.08) 0%, transparent 60%),
+                radial-gradient(ellipse at 70% 50%, rgba(232,54,106,.06) 0%, transparent 60%);
+  }
+
+  .mv-grid {
+    position: relative; z-index: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+  }
+
+  .mv-card {
+    background: rgba(255,255,255,.04);
+    border: 1px solid rgba(232,169,64,.2);
+    border-radius: 20px;
+    padding: 3rem 2.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: border-color .3s, transform .3s;
+  }
+
+  .mv-card:hover {
+    border-color: rgba(232,169,64,.5);
+    transform: translateY(-4px);
+  }
+
+  .mv-card-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1.2rem;
+    display: block;
+  }
+
+  .mv-card-label {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: .7rem;
+    font-weight: 700;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--cafe-gold);
+    margin-bottom: .5rem;
+  }
+
+  .mv-card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 1rem;
+  }
+
+  .mv-card-body {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: rgba(250,243,232,.7);
+  }
+
+  /* Filosofía */
+  .filosofia-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .filo-card {
+    background: rgba(255,255,255,.05);
+    border-radius: 16px;
+    padding: 2rem 1.5rem;
+    border-top: 3px solid;
+    text-align: center;
+    transition: transform .3s;
+  }
+
+  .filo-card:hover { transform: translateY(-5px); }
+  .filo-card:nth-child(1) { border-color: var(--cafe-gold); }
+  .filo-card:nth-child(2) { border-color: var(--rosa-vibrante); }
+  .filo-card:nth-child(3) { border-color: var(--verde-menta); }
+
+  .filo-icon { font-size: 2rem; margin-bottom: .8rem; display: block; }
+
+  .filo-title {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: .8rem;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: white;
+    margin-bottom: .6rem;
+  }
+
+  .filo-body {
+    font-size: .9rem;
+    line-height: 1.7;
+    color: rgba(250,243,232,.6);
+  }
+
+  /* ── MENU / PRODUCTOS ── */
+  .menu-section { background: var(--cafe-cream); }
+
+  .menu-tabs {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+    margin-bottom: 3rem;
+  }
+
+  .menu-tab {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    padding: .6rem 1.4rem;
+    border-radius: 99px;
+    border: 1.5px solid var(--cafe-brown);
+    background: transparent;
+    color: var(--cafe-brown);
+    cursor: pointer;
+    transition: all .25s;
+  }
+
+  .menu-tab.active,
+  .menu-tab:hover {
+    background: var(--cafe-brown);
+    color: white;
+  }
+
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .menu-item {
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+    transition: transform .3s, box-shadow .3s;
+    cursor: pointer;
+  }
+
+  .menu-item:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 40px rgba(44,18,6,.18);
+  }
+
+  .menu-img {
+    height: 160px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .menu-img-espresso { background: linear-gradient(135deg, #1a0800, #4a1c08); }
+  .menu-img-latte    { background: linear-gradient(135deg, #6B3A1F, #C8956C); }
+  .menu-img-frio     { background: linear-gradient(135deg, #0A4B6B, #1A9BD4); }
+  .menu-img-cappu    { background: linear-gradient(135deg, #4A1C08, #8B4513); }
+  .menu-img-moca     { background: linear-gradient(135deg, #1C0A00, #5C3317); }
+  .menu-img-pastel   { background: linear-gradient(135deg, #8B1A4A, #E85695); }
+  .menu-img-brownie  { background: linear-gradient(135deg, #2C1206, #7B3F1A); }
+  .menu-img-jugo     { background: linear-gradient(135deg, #0A5C2E, #2EBD6A); }
+  .menu-img-te       { background: linear-gradient(135deg, #5C3A1E, #B8860B); }
+
+  .menu-info { padding: 1.2rem 1.5rem; }
+
+  .menu-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--cafe-espresso);
+    margin-bottom: .3rem;
+  }
+
+  .menu-desc {
+    font-size: .85rem;
+    line-height: 1.5;
+    color: var(--text-light);
+    margin-bottom: .8rem;
+  }
+
+  .menu-price {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--cafe-amber);
+  }
+
+  /* ── ESTRATEGIAS ── */
+  .estrategias-section { background: var(--cafe-milk); }
+
+  .estrategias-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+
+  .estrategia-card {
+    border-radius: 20px;
+    padding: 2.5rem 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform .3s;
+  }
+
+  .estrategia-card:hover { transform: translateY(-6px); }
+
+  .estrategia-card:nth-child(1) {
+    background: linear-gradient(135deg, #FFF0F5, #FFE0EC);
+    border: 1px solid rgba(232,54,106,.2);
+  }
+  .estrategia-card:nth-child(2) {
+    background: linear-gradient(135deg, #FFF8E7, #FFECC0);
+    border: 1px solid rgba(232,169,64,.2);
+  }
+  .estrategia-card:nth-child(3) {
+    background: linear-gradient(135deg, #F0FFF8, #CFFAEB);
+    border: 1px solid rgba(59,170,122,.2);
+  }
+
+  .estrat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    font-weight: 900;
+    line-height: 1;
+    margin-bottom: .8rem;
+    opacity: .15;
+    position: absolute; top: 1rem; right: 1.5rem;
+  }
+
+  .estrat-icon { font-size: 2rem; margin-bottom: 1rem; display: block; }
+
+  .estrat-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--cafe-espresso);
+    margin-bottom: .8rem;
+  }
+
+  .estrat-list { list-style: none; }
+
+  .estrat-list li {
+    font-size: .92rem;
+    color: var(--text-light);
+    padding: .4rem 0;
+    border-bottom: 1px solid rgba(44,18,6,.06);
+    display: flex; gap: .5rem;
+    line-height: 1.5;
+  }
+
+  .estrat-list li::before { content: '→'; flex-shrink: 0; color: var(--cafe-amber); }
+
+  /* ── EQUIPO ── */
+  .equipo-section {
+    background: linear-gradient(160deg, #FAF3E8 0%, #F0DEC4 100%);
+  }
+
+  .equipo-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .equipo-card {
+    background: white;
+    border-radius: 20px;
+    padding: 2rem 1.5rem;
+    text-align: center;
+    box-shadow: var(--shadow-card);
+    transition: transform .3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .equipo-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--rosa-vibrante), var(--cafe-gold));
+  }
+
+  .equipo-card:hover { transform: translateY(-5px); }
+
+  .equipo-avatar {
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2rem;
+    margin: 0 auto 1rem;
+    position: relative;
+  }
+
+  .equipo-card:nth-child(1) .equipo-avatar { background: linear-gradient(135deg, #FFE4EC, #FFAFC9); }
+  .equipo-card:nth-child(2) .equipo-avatar { background: linear-gradient(135deg, #E8F4FD, #B3D9F5); }
+  .equipo-card:nth-child(3) .equipo-avatar { background: linear-gradient(135deg, #E8FFF4, #A8E6CF); }
+  .equipo-card:nth-child(4) .equipo-avatar { background: linear-gradient(135deg, #FFF4E8, #FFD4A0); }
+
+  .equipo-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--cafe-espresso);
+    margin-bottom: .2rem;
+  }
+
+  .equipo-carne {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: .65rem;
+    letter-spacing: .1em;
+    color: var(--text-light);
+    margin-bottom: .8rem;
+  }
+
+  .equipo-score {
+    display: inline-flex; align-items: center; gap: .3rem;
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: .8rem;
+    font-weight: 700;
+    padding: .3rem .8rem;
+    border-radius: 99px;
+  }
+
+  .score-10 { background: #EAF7EC; color: #1E7C38; }
+  .score-9  { background: #EAF4FF; color: #1A5FB4; }
+  .score-3  { background: #FFF3E0; color: #B56B00; }
+
+  /* ── PRESUPUESTO ── */
+  .presupuesto-section { background: var(--cafe-milk); }
+
+  .budget-overview {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    margin: 3rem 0;
+  }
+
+  .budget-card {
+    border-radius: 16px;
+    padding: 2rem 1.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    transition: transform .3s;
+  }
+
+  .budget-card:hover { transform: translateY(-4px); }
+
+  .budget-card:nth-child(1) { background: linear-gradient(135deg, #E8F0FF, #C5D8FF); border: 1px solid #99B8FF; }
+  .budget-card:nth-child(2) { background: linear-gradient(135deg, #FFF3E8, #FFD9B0); border: 1px solid #FFBA70; }
+  .budget-card:nth-child(3) { background: linear-gradient(135deg, #FFE8F4, #FFC0DE); border: 1px solid #FF90C6; }
+  .budget-card:nth-child(4) { background: linear-gradient(135deg, #E8FFF4, #B8F5D8); border: 1px solid #70E4A8; }
+
+  .budget-amount {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: var(--cafe-espresso);
+    line-height: 1;
+    margin-bottom: .3rem;
+  }
+
+  .budget-label {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: .65rem;
+    font-weight: 600;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--text-mid);
+  }
+
+  .proyeccion-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 2rem;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+  }
+
+  .proyeccion-table th {
+    background: var(--cafe-espresso);
+    color: var(--cafe-gold);
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: .75rem;
+    font-weight: 600;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    padding: 1.2rem 1.5rem;
+    text-align: left;
+  }
+
+  .proyeccion-table td {
+    padding: 1rem 1.5rem;
+    font-size: .95rem;
+    color: var(--text-dark);
+    border-bottom: 1px solid rgba(44,18,6,.06);
+  }
+
+  .proyeccion-table tr:nth-child(even) td { background: rgba(250,243,232,.5); }
+  .proyeccion-table tr:last-child td { background: rgba(196,114,26,.1); font-weight: 600; }
+
+  .proyeccion-table .q { color: var(--cafe-amber); font-weight: 700; font-family: 'Josefin Sans', sans-serif; }
+
+  /* ── INVERSIÓN ── */
+  .inversion-section {
+    background: linear-gradient(135deg, #2C1206, #6B2D0E);
+    position: relative; overflow: hidden;
+  }
+
+  .inversion-section::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(circle at 80% 30%, rgba(232,169,64,.12) 0%, transparent 50%);
+  }
+
+  .inversion-grid {
+    position: relative; z-index: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .inversion-text .section-label { color: var(--cafe-gold); }
+  .inversion-text .section-label::before { background: var(--cafe-gold); }
+  .inversion-text .section-title { color: white; }
+  .inversion-text .section-body { color: rgba(250,243,232,.7); }
+
+  .inversion-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .inv-card {
+    background: rgba(255,255,255,.06);
+    border: 1px solid rgba(232,169,64,.2);
+    border-radius: 16px;
+    padding: 1.5rem;
+    transition: all .3s;
+  }
+
+  .inv-card:hover {
+    background: rgba(255,255,255,.1);
+    border-color: rgba(232,169,64,.5);
+    transform: translateY(-3px);
+  }
+
+  .inv-tipo {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: .65rem;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--cafe-gold);
+    margin-bottom: .4rem;
+  }
+
+  .inv-monto {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: white;
+    margin-bottom: .2rem;
+  }
+
+  .inv-info {
+    font-size: .8rem;
+    color: rgba(250,243,232,.5);
+  }
+
+  .roi-badge {
+    display: inline-flex; align-items: center; gap: .5rem;
+    background: var(--rosa-vibrante);
+    color: white;
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: .8rem;
+    font-weight: 700;
+    padding: .5rem 1.2rem;
+    border-radius: 99px;
+    margin-top: 1.5rem;
+  }
+
+  /* ── CONTACTO ── */
+  .contacto-section { background: var(--cafe-cream); }
+
+  .contacto-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .contacto-info { }
+
+  .contacto-canal {
+    display: flex; gap: 1rem; align-items: center;
+    padding: 1.2rem 0;
+    border-bottom: 1px solid rgba(44,18,6,.08);
+  }
+
+  .canal-icon {
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+  }
+
+  .icon-web   { background: linear-gradient(135deg, #E8F0FF, #C5D8FF); }
+  .icon-fb    { background: linear-gradient(135deg, #E8EDFF, #B3C5FF); }
+  .icon-ig    { background: linear-gradient(135deg, #FFE8F6, #FFBCE5); }
+  .icon-li    { background: linear-gradient(135deg, #E8F4FD, #B3D9F5); }
+  .icon-mail  { background: linear-gradient(135deg, #FFF0E8, #FFD4B0); }
+
+  .canal-label {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: .65rem;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--text-light);
+  }
+
+  .canal-value {
+    font-size: .95rem;
+    color: var(--cafe-brown);
+  }
+
+  .contacto-form {
+    background: white;
+    border-radius: 20px;
+    padding: 2.5rem;
+    box-shadow: var(--shadow-card);
+  }
+
+  .form-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--cafe-espresso);
+    margin-bottom: 1.5rem;
+  }
+
+  .form-group { margin-bottom: 1.2rem; }
+
+  .form-group label {
+    display: block;
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: .7rem;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--text-light);
+    margin-bottom: .4rem;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    padding: .8rem 1rem;
+    border: 1.5px solid rgba(44,18,6,.15);
+    border-radius: 8px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    color: var(--text-dark);
+    background: var(--cafe-milk);
+    transition: border-color .25s;
+    outline: none;
+    resize: vertical;
+  }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--cafe-amber);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--cafe-espresso);
+    color: rgba(250,243,232,.6);
+    padding: 4rem 0 2rem;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem;
+    margin-bottom: 3rem;
+  }
+
+  .footer-brand .nav-logo {
+    display: block;
+    font-size: 1.6rem;
+    margin-bottom: 1rem;
+    color: var(--cafe-gold);
+  }
+
+  .footer-brand p {
+    font-size: .9rem;
+    line-height: 1.7;
+    max-width: 260px;
+  }
+
+  .footer-col h4 {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: .7rem;
+    font-weight: 700;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    color: var(--cafe-gold);
+    margin-bottom: 1rem;
+  }
+
+  .footer-col ul { list-style: none; }
+
+  .footer-col li {
+    padding: .35rem 0;
+    font-size: .9rem;
+    border-bottom: 1px solid rgba(255,255,255,.05);
+  }
+
+  .footer-col a {
+    color: rgba(250,243,232,.6);
+    text-decoration: none;
+    transition: color .25s;
+  }
+
+  .footer-col a:hover { color: var(--cafe-gold); }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,.08);
+    padding-top: 1.5rem;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 1rem;
+  }
+
+  .footer-bottom p {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: .7rem;
+    letter-spacing: .08em;
+  }
+
+  .footer-bottom .love { color: var(--rosa-vibrante); }
+
+  /* ── ANIMATIONS ON SCROLL ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity .7s ease, transform .7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .reveal-delay-1 { transition-delay: .1s; }
+  .reveal-delay-2 { transition-delay: .2s; }
+  .reveal-delay-3 { transition-delay: .3s; }
+  .reveal-delay-4 { transition-delay: .4s; }
+
+  /* ── MOBILE ── */
+  @media (max-width: 900px) {
+    nav { padding: 0 1.5rem; }
+    .nav-links { display: none; }
+    .about-grid, .mv-grid, .inversion-grid, .contacto-grid,
+    .footer-grid { grid-template-columns: 1fr; }
+    .filosofia-grid, .estrategias-grid { grid-template-columns: 1fr; }
+    .menu-grid, .equipo-grid { grid-template-columns: repeat(2, 1fr); }
+    .budget-overview { grid-template-columns: repeat(2, 1fr); }
+    .inversion-cards { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  @media (max-width: 600px) {
+    section { padding: 4rem 0; }
+    .menu-grid, .equipo-grid { grid-template-columns: 1fr; }
+    .budget-overview { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <div class="nav-logo">Brisa <span>&</span> Aroma</div>
+  <ul class="nav-links">
+    <li><a href="#inicio">Inicio</a></li>
+    <li><a href="#nosotros">Nosotros</a></li>
+    <li><a href="#menu">Menú</a></li>
+    <li><a href="#estrategias">Estrategias</a></li>
+    <li><a href="#equipo">Equipo</a></li>
+    <li><a href="#inversion">Inversión</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero" id="inicio">
+  <div class="hero-bg-pattern"></div>
+
+  <!-- Floating beans -->
+  <div class="hero-beans" id="beans"></div>
+
+  <div class="hero-content">
+    <div class="hero-badge">☕ Coffee Cup Premium · Guatemala 2026</div>
+    <h1 class="hero-title">
+      <span class="accent">Cafetería</span><br>
+      <span>Brisa</span> <span class="line2">&amp; Aroma</span>
+    </h1>
+    <p class="hero-subtitle">"Más que café — una experiencia que nos conecta"</p>
+    <div class="hero-cta">
+      <a href="#menu" class="btn-primary">Ver Nuestro Menú</a>
+      <a href="#inversion" class="btn-secondary">Oportunidad de Inversión</a>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Descubrir</span>
+  </div>
+</section>
+
+<!-- ── STRIP ── -->
+<div class="intro-strip">
+  <div class="strip-inner" id="strip">
+    <span class="strip-item">Café de Origen Guatemalteco</span>
+    <span class="strip-item">Repostería Artesanal</span>
+    <span class="strip-item">Servicio de Catering</span>
+    <span class="strip-item">Ambiente Acogedor</span>
+    <span class="strip-item">Bebidas Especiales</span>
+    <span class="strip-item">Zona 1 &amp; Zona 9</span>
+    <span class="strip-item">Café de Origen Guatemalteco</span>
+    <span class="strip-item">Repostería Artesanal</span>
+    <span class="strip-item">Servicio de Catering</span>
+    <span class="strip-item">Ambiente Acogedor</span>
+    <span class="strip-item">Bebidas Especiales</span>
+    <span class="strip-item">Zona 1 &amp; Zona 9</span>
+  </div>
+</div>
+
+<!-- ── ABOUT ── -->
+<section class="about" id="nosotros">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-text">
+        <div class="section-label reveal">Nuestra Historia</div>
+        <h2 class="section-title reveal reveal-delay-1">Donde cada taza <em>cuenta una historia</em></h2>
+        <p class="section-body reveal reveal-delay-2">
+          Cafetería Brisa y Aroma nació en 2024 de la visión de jóvenes emprendedores guatemaltecos apasionados por la gastronomía. Observamos que el mercado local carecía de un espacio que combinara café de calidad premium con una experiencia humana genuina.
+        </p>
+        <p class="section-body reveal reveal-delay-3" style="margin-top:1rem;">
+          Tras visitar más de 15 cafeterías en la Ciudad de Guatemala, identificamos que el 78% de los consumidores valoran el ambiente por encima del precio. Así nació nuestra propuesta: un refugio donde relajarse, trabajar y conectar.
+        </p>
+        <div class="about-stats reveal reveal-delay-4">
+          <div class="stat-card">
+            <div class="stat-number">+15</div>
+            <div class="stat-label">Cafeterías analizadas</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">78%</div>
+            <div class="stat-label">Valoran el ambiente</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">2</div>
+            <div class="stat-label">Locales en Ciudad GT</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">Q500K</div>
+            <div class="stat-label">Capital autorizado</div>
+          </div>
+        </div>
+      </div>
+      <div class="about-visual reveal reveal-delay-2">
+        <div class="about-card-main">
+          <blockquote>"Una buena taza de café tiene el poder de transformar un momento ordinario en algo extraordinario."</blockquote>
+          <div class="quote-author">— Filosofía Brisa y Aroma</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── MISIÓN / VISIÓN / FILOSOFÍA ── -->
+<section class="mv-section" id="mision">
+  <div class="container">
+    <div style="text-align:center; margin-bottom:3.5rem;">
+      <div class="section-label reveal" style="justify-content:center; color: var(--cafe-gold);">
+        <span style="display:block;width:28px;height:2px;background:var(--cafe-gold);"></span>
+        Identidad Corporativa
+      </div>
+      <h2 class="section-title reveal reveal-delay-1" style="color:white; text-align:center; max-width:600px; margin:0 auto 1rem;">
+        Nuestra <em style="color:var(--cafe-gold);">esencia</em> y propósito
+      </h2>
+    </div>
+    <div class="mv-grid">
+      <div class="mv-card reveal">
+        <span class="mv-card-icon">🎯</span>
+        <div class="mv-card-label">Misión</div>
+        <h3 class="mv-card-title">Lo que hacemos hoy</h3>
+        <p class="mv-card-body">Brindar a nuestros clientes un servicio excepcional y productos de alta calidad, elaborados con ingredientes frescos y cuidadosamente seleccionados. Creamos un ambiente acogedor donde cada visita se convierte en una experiencia placentera.</p>
+      </div>
+      <div class="mv-card reveal reveal-delay-1">
+        <span class="mv-card-icon">🌟</span>
+        <div class="mv-card-label">Visión</div>
+        <h3 class="mv-card-title">Hacia dónde vamos</h3>
+        <p class="mv-card-body">Ser la cafetería de referencia a nivel nacional, reconocida por la calidad excepcional de nuestros productos y el servicio cálido y personalizado. Ser líderes en innovación dentro del sector, promoviendo la sostenibilidad en todas nuestras operaciones.</p>
+      </div>
+    </div>
+    <div class="filosofia-grid">
+      <div class="filo-card reveal">
+        <span class="filo-icon">✨</span>
+        <div class="filo-title">Esencia de Marca</div>
+        <p class="filo-body">Autenticidad, calidez y compromiso genuino. Brisa y Aroma es más que una cafetería — es un espacio de encuentro, descanso y conexión humana.</p>
+      </div>
+      <div class="filo-card reveal reveal-delay-1">
+        <span class="filo-icon">🤝</span>
+        <div class="filo-title">Cultura Organizacional</div>
+        <p class="filo-body">Respeto mutuo, innovación constante y aprendizaje continuo. Equipos colaborativos donde cada voz importa y cada aporte suma.</p>
+      </div>
+      <div class="filo-card reveal reveal-delay-2">
+        <span class="filo-icon">🌿</span>
+        <div class="filo-title">Compromiso Social</div>
+        <p class="filo-body">Apoyamos a jóvenes emprendedores, promovemos prácticas ecológicas y generamos empleo digno. Un negocio rentable y responsable son complementarios.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── MENÚ ── -->
+<section class="menu-section" id="menu">
+  <div class="container">
+    <div class="section-label reveal">Carta</div>
+    <h2 class="section-title reveal reveal-delay-1">Nuestro <em>Menú Premium</em></h2>
+    <p class="section-body reveal reveal-delay-2">Cada bebida y platillo está preparado con ingredientes frescos, cafés de origen guatemalteco cuidadosamente seleccionados y recetas artesanales con historia.</p>
+
+    <div class="menu-tabs reveal reveal-delay-3" style="margin-top:2rem;">
+      <button class="menu-tab active" onclick="filterMenu('all', this)">Todo</button>
+      <button class="menu-tab" onclick="filterMenu('cafe', this)">Cafés</button>
+      <button class="menu-tab" onclick="filterMenu('frio', this)">Bebidas Frías</button>
+      <button class="menu-tab" onclick="filterMenu('food', this)">Repostería</button>
+    </div>
+
+    <div class="menu-grid" id="menuGrid">
+      <div class="menu-item reveal" data-cat="cafe">
+        <div class="menu-img menu-img-espresso">☕</div>
+        <div class="menu-info">
+          <div class="menu-name">Espresso Clásico</div>
+          <div class="menu-desc">Café de origen Huehuetenango, extracción 25-30 seg a 9 bar de presión.</div>
+          <div class="menu-price">Q 25</div>
+        </div>
+      </div>
+      <div class="menu-item reveal reveal-delay-1" data-cat="cafe">
+        <div class="menu-img menu-img-latte">🥛</div>
+        <div class="menu-info">
+          <div class="menu-name">Latte Artesanal</div>
+          <div class="menu-desc">Espresso doble con leche texturizada a 65°C. Latte art personalizado.</div>
+          <div class="menu-price">Q 40</div>
+        </div>
+      </div>
+      <div class="menu-item reveal reveal-delay-2" data-cat="cafe">
+        <div class="menu-img menu-img-cappu">☁️</div>
+        <div class="menu-info">
+          <div class="menu-name">Cappuccino Premium</div>
+          <div class="menu-desc">Espresso, espuma densa y canela de Cobán. Equilibrio perfecto.</div>
+          <div class="menu-price">Q 38</div>
+        </div>
+      </div>
+      <div class="menu-item reveal" data-cat="frio">
+        <div class="menu-img menu-img-frio">🧊</div>
+        <div class="menu-info">
+          <div class="menu-name">Cold Brew Signature</div>
+          <div class="menu-desc">Café infusionado en frío 24 horas. Suave, con notas a chocolate oscuro.</div>
+          <div class="menu-price">Q 45</div>
+        </div>
+      </div>
+      <div class="menu-item reveal reveal-delay-1" data-cat="frio">
+        <div class="menu-img menu-img-moca">🍫</div>
+        <div class="menu-info">
+          <div class="menu-name">Mocha Frappé</div>
+          <div class="menu-desc">Café, chocolate belga y crema batida. La indulgencia perfecta.</div>
+          <div class="menu-price">Q 48</div>
+        </div>
+      </div>
+      <div class="menu-item reveal reveal-delay-2" data-cat="frio">
+        <div class="menu-img menu-img-jugo">🌿</div>
+        <div class="menu-info">
+          <div class="menu-name">Jugo Natural Detox</div>
+          <div class="menu-desc">Frutas tropicales frescas, jengibre y menta. Energía natural.</div>
+          <div class="menu-price">Q 35</div>
+        </div>
+      </div>
+      <div class="menu-item reveal" data-cat="food">
+        <div class="menu-img menu-img-pastel">🎂</div>
+        <div class="menu-info">
+          <div class="menu-name">Pastel de la Casa</div>
+          <div class="menu-desc">Elaborado a diario con ingredientes frescos. Receta de la abuela.</div>
+          <div class="menu-price">Q 42</div>
+        </div>
+      </div>
+      <div class="menu-item reveal reveal-delay-1" data-cat="food">
+        <div class="menu-img menu-img-brownie">🍫</div>
+        <div class="menu-info">
+          <div class="menu-name">Brownie Artesanal</div>
+          <div class="menu-desc">Chocolate oscuro guatemalteco, nueces y cobertura de ganache.</div>
+          <div class="menu-price">Q 32</div>
+        </div>
+      </div>
+      <div class="menu-item reveal reveal-delay-2" data-cat="food">
+        <div class="menu-img menu-img-te">🍃</div>
+        <div class="menu-info">
+          <div class="menu-name">Té Artesanal</div>
+          <div class="menu-desc">Selección de tés especiales. Hierbas locales y flores de temporada.</div>
+          <div class="menu-price">Q 28</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── ESTRATEGIAS ── -->
+<section class="estrategias-section" id="estrategias">
+  <div class="container">
+    <div class="section-label reveal">Plan de Crecimiento</div>
+    <h2 class="section-title reveal reveal-delay-1">Estrategias que nos <em>diferencian</em></h2>
+    <p class="section-body reveal reveal-delay-2">Nuestro plan de negocio combina branding premium, fidelización de clientes y presencia digital activa para construir una marca sólida y reconocida.</p>
+
+    <div class="estrategias-grid">
+      <div class="estrategia-card reveal">
+        <div class="estrat-num">01</div>
+        <span class="estrat-icon">💎</span>
+        <div class="estrat-title">Posicionamiento Premium & Experiencial</div>
+        <ul class="estrat-list">
+          <li>Identidad visual coherente: logo, colores, uniformes</li>
+          <li>Experiencia sensorial: música ambiental y aromatización</li>
+          <li>Menú con historia: origen del café e inspiración</li>
+        </ul>
+      </div>
+      <div class="estrategia-card reveal reveal-delay-1">
+        <div class="estrat-num">02</div>
+        <span class="estrat-icon">❤️</span>
+        <div class="estrat-title">Crecimiento y Fidelización</div>
+        <ul class="estrat-list">
+          <li>Programa de lealtad digital con puntos canjeables</li>
+          <li>Tarjeta de Cliente Frecuente con beneficios exclusivos</li>
+          <li>Encuestas de satisfacción mensual basadas en datos</li>
+        </ul>
+      </div>
+      <div class="estrategia-card reveal reveal-delay-2">
+        <div class="estrat-num">03</div>
+        <span class="estrat-icon">📱</span>
+        <div class="estrat-title">Marketing Digital Activo</div>
+        <ul class="estrat-list">
+          <li>Mínimo 4 publicaciones semanales en Instagram/Facebook</li>
+          <li>Colaboración con influencers gastronómicos guatemaltecos</li>
+          <li>Campañas Google Ads y Meta Ads segmentadas por zona</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── EQUIPO ── -->
+<section class="equipo-section" id="equipo">
+  <div class="container">
+    <div class="section-label reveal">Grupo No. 8</div>
+    <h2 class="section-title reveal reveal-delay-1">El <em>equipo fundador</em></h2>
+    <p class="section-body reveal reveal-delay-2">Estudiantes de Ingeniería en Sistemas de la Universidad Mariano Gálvez de Guatemala, apasionados por la gastronomía y el emprendimiento.</p>
+
+    <div class="equipo-grid">
+      <div class="equipo-card reveal">
+        <div class="equipo-avatar">👩‍💼</div>
+        <div class="equipo-name">Beverly Dayanna Quevedo</div>
+        <div class="equipo-carne">Carné: 9989-24-5825</div>
+        <span class="equipo-score score-10">⭐ 10 / 10</span>
+      </div>
+      <div class="equipo-card reveal reveal-delay-1">
+        <div class="equipo-avatar">👨‍💻</div>
+        <div class="equipo-name">Joshua Rafael Vasquez Noriega</div>
+        <div class="equipo-carne">Carné: 9989-24-4616</div>
+        <span class="equipo-score score-9">⭐ 9 / 10</span>
+      </div>
+      <div class="equipo-card reveal reveal-delay-2">
+        <div class="equipo-avatar">👨‍🎓</div>
+        <div class="equipo-name">Kevin Samuel Sis de León</div>
+        <div class="equipo-carne">Carné: 9989-24-15354</div>
+        <span class="equipo-score score-3">📝 3 / 10</span>
+      </div>
+      <div class="equipo-card reveal reveal-delay-3">
+        <div class="equipo-avatar">👨‍🏫</div>
+        <div class="equipo-name">Gerber Arnoldo Agustín Solorzano</div>
+        <div class="equipo-carne">Carné: 9989-24-7434</div>
+        <span class="equipo-score score-3">📝 3 / 10</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PRESUPUESTO ── -->
+<section class="presupuesto-section" id="presupuesto">
+  <div class="container">
+    <div class="section-label reveal">Finanzas</div>
+    <h2 class="section-title reveal reveal-delay-1">Presupuesto y <em>proyecciones</em></h2>
+    <p class="section-body reveal reveal-delay-2">Plan financiero sólido con estructura de costos detallada y proyección de crecimiento del 20% anual, basada en el promedio del sector de alimentos y bebidas en Guatemala.</p>
+
+    <div class="budget-overview">
+      <div class="budget-card reveal">
+        <div class="budget-amount">Q 29,000</div>
+        <div class="budget-label">Alquiler y Servicios / mes</div>
+      </div>
+      <div class="budget-card reveal reveal-delay-1">
+        <div class="budget-amount">Q 97,300</div>
+        <div class="budget-label">Sueldos y Personal / mes</div>
+      </div>
+      <div class="budget-card reveal reveal-delay-2">
+        <div class="budget-amount">Q 54,000</div>
+        <div class="budget-label">Gastos Variables / mes</div>
+      </div>
+      <div class="budget-card reveal reveal-delay-3">
+        <div class="budget-amount">Q 202,300</div>
+        <div class="budget-label">Total Operativo / mes</div>
+      </div>
+    </div>
+
+    <div class="reveal">
+      <h3 style="font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--cafe-espresso);margin-bottom:1rem;">Proyección Financiera 3 Años</h3>
+      <table class="proyeccion-table">
+        <thead>
+          <tr>
+            <th>Concepto</th>
+            <th>Año 1</th>
+            <th>Año 2</th>
+            <th>Año 3</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Ingresos Estimados</td>
+            <td class="q">Q 2,880,000</td>
+            <td class="q">Q 3,456,000</td>
+            <td class="q">Q 4,147,200</td>
+          </tr>
+          <tr>
+            <td>Costos Operativos</td>
+            <td class="q">Q 2,427,600</td>
+            <td class="q">Q 2,548,980</td>
+            <td class="q">Q 2,676,429</td>
+          </tr>
+          <tr>
+            <td>Utilidad Bruta</td>
+            <td class="q">Q 452,400</td>
+            <td class="q">Q 907,020</td>
+            <td class="q">Q 1,470,771</td>
+          </tr>
+          <tr>
+            <td>Reinversión (30%)</td>
+            <td class="q">Q 135,720</td>
+            <td class="q">Q 272,106</td>
+            <td class="q">Q 441,231</td>
+          </tr>
+          <tr>
+            <td><strong>Utilidad Neta Disponible</strong></td>
+            <td class="q"><strong>Q 316,680</strong></td>
+            <td class="q"><strong>Q 634,914</strong></td>
+            <td class="q"><strong>Q 1,029,540</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ── INVERSIÓN ── -->
+<section class="inversion-section" id="inversion">
+  <div class="container">
+    <div class="inversion-grid">
+      <div class="inversion-text">
+        <div class="section-label reveal">Oportunidad</div>
+        <h2 class="section-title reveal reveal-delay-1">Invierte en <em style="color:var(--cafe-gold);">el futuro</em> del café</h2>
+        <p class="section-body reveal reveal-delay-2">Cafetería Brisa y Aroma ofrece una oportunidad de inversión con retorno proyectado del 18-25% anual, por encima del promedio bancario guatemalteco (8-12%).</p>
+        <div class="roi-badge reveal reveal-delay-3">
+          📈 ROI Proyectado: 18% – 25% anual
+        </div>
+        <p class="section-body reveal reveal-delay-4" style="margin-top:1.5rem;">
+          La empresa fue constituida como Sociedad Anónima con capital autorizado de Q500,000. Busca inversionistas comprometidos con un horizonte de 3-5 años.
+        </p>
+      </div>
+      <div class="inversion-cards reveal reveal-delay-2">
+        <div class="inv-card">
+          <div class="inv-tipo">Accionista Fundador</div>
+          <div class="inv-monto">Q 50,000</div>
+          <div class="inv-info">10% participación · Voto pleno</div>
+        </div>
+        <div class="inv-card">
+          <div class="inv-tipo">Accionista Inversor A</div>
+          <div class="inv-monto">Q 100,000</div>
+          <div class="inv-info">15–20% participación · Voto</div>
+        </div>
+        <div class="inv-card">
+          <div class="inv-tipo">Accionista Inversor B</div>
+          <div class="inv-monto">Q 50,000</div>
+          <div class="inv-info">8–12% participación · Voto limitado</div>
+        </div>
+        <div class="inv-card" style="border-color:rgba(232,54,106,.4); background:rgba(232,54,106,.06);">
+          <div class="inv-tipo" style="color:var(--rosa-suave);">Ángel Inversionista</div>
+          <div class="inv-monto">Q 200,000+</div>
+          <div class="inv-info">25–30% participación · Voto ampliado</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACTO ── -->
+<section class="contacto-section" id="contacto">
+  <div class="container">
+    <div class="section-label reveal">Contáctanos</div>
+    <h2 class="section-title reveal reveal-delay-1">Estamos <em>aquí para ti</em></h2>
+
+    <div class="contacto-grid" style="margin-top:3rem;">
+      <div class="contacto-info reveal">
+        <div class="contacto-canal">
+          <div class="canal-icon icon-web">🌐</div>
+          <div>
+            <div class="canal-label">Página Web</div>
+            <a href="https://www.brisayaroma.com.gt" target="_blank" style="color:var(--cafe-brown);text-decoration:none;font-size:.95rem;">www.brisayaroma.com.gt</a>
+          </div>
+        </div>
+        <div class="contacto-canal">
+          <div class="canal-icon icon-fb">📘</div>
+          <div>
+            <div class="canal-label">Facebook</div>
+            <div class="canal-value">facebook.com/CafeteriaBrisayAroma</div>
+          </div>
+        </div>
+        <div class="contacto-canal">
+          <div class="canal-icon icon-ig">📷</div>
+          <div>
+            <div class="canal-label">Instagram</div>
+            <div class="canal-value">@brisayaromagt</div>
+          </div>
+        </div>
+        <div class="contacto-canal">
+          <div class="canal-icon icon-li">💼</div>
+          <div>
+            <div class="canal-label">LinkedIn</div>
+            <div class="canal-value">linkedin.com/company/cafeteria-brisa-y-aroma</div>
+          </div>
+        </div>
+        <div class="contacto-canal">
+          <div class="canal-icon icon-mail">✉️</div>
+          <div>
+            <div class="canal-label">Correo Corporativo</div>
+            <div class="canal-value">info@brisayaroma.com.gt</div>
+          </div>
+        </div>
+        <div class="contacto-canal">
+          <div class="canal-icon icon-mail">📋</div>
+          <div>
+            <div class="canal-label">Reclutamiento</div>
+            <div class="canal-value">reclutamiento@cafeguatemala.com</div>
+          </div>
+        </div>
+
+        <div style="margin-top:2rem; padding:1.5rem; background:var(--cafe-latte); border-radius:16px;">
+          <div style="font-family:'Josefin Sans',sans-serif; font-size:.65rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--cafe-brown); margin-bottom:.5rem;">Nuestras ubicaciones</div>
+          <p style="font-size:.95rem; color:var(--text-mid); line-height:1.7;">
+            📍 <strong>Zona 9</strong>, Ciudad de Guatemala (sede principal)<br>
+            📍 <strong>Zona 1</strong>, Centro Histórico de Guatemala
+          </p>
+        </div>
+      </div>
+
+      <div class="contacto-form reveal reveal-delay-2">
+        <div class="form-title">Envíanos un mensaje</div>
+        <form onsubmit="handleForm(event)">
+          <div class="form-group">
+            <label>Tu nombre</label>
+            <input type="text" placeholder="ej. María García">
+          </div>
+          <div class="form-group">
+            <label>Correo electrónico</label>
+            <input type="email" placeholder="correo@ejemplo.com">
+          </div>
+          <div class="form-group">
+            <label>Tipo de consulta</label>
+            <select>
+              <option value="">Selecciona una opción</option>
+              <option>Reserva / Catering</option>
+              <option>Oportunidad de Inversión</option>
+              <option>Trabajo / Reclutamiento</option>
+              <option>Proveedor</option>
+              <option>Otro</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Mensaje</label>
+            <textarea rows="4" placeholder="Cuéntanos en qué podemos ayudarte..."></textarea>
+          </div>
+          <button type="submit" class="btn-primary" style="width:100%; margin-top:.5rem; display:block; text-align:center;">
+            Enviar Mensaje ☕
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="nav-logo">Brisa <span style="color:var(--rosa-vibrante)">&</span> Aroma</span>
+        <p>Más que café — una experiencia que conecta personas, despierta emociones y crea recuerdos inolvidables en el corazón de Guatemala.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navegación</h4>
+        <ul>
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#nosotros">Nosotros</a></li>
+          <li><a href="#menu">Menú</a></li>
+          <li><a href="#estrategias">Estrategias</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Empresa</h4>
+        <ul>
+          <li><a href="#mision">Misión y Visión</a></li>
+          <li><a href="#equipo">Equipo</a></li>
+          <li><a href="#presupuesto">Presupuesto</a></li>
+          <li><a href="#inversion">Inversión</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contacto</h4>
+        <ul>
+          <li><a href="mailto:info@brisayaroma.com.gt">info@brisayaroma.com.gt</a></li>
+          <li><a href="#">@brisayaromagt</a></li>
+          <li><a href="https://www.brisayaroma.com.gt" target="_blank">Zona 9, Ciudad GT</a></li>
+          <li><a href="#">Zona 1, Centro</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Brisa y Aroma, S.A. · Todos los derechos reservados</p>
+      <p>Hecho con <span class="love">♥</span> en Guatemala · Grupo No. 8 · UMG Ingeniería en Sistemas</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ── SCRIPTS ── -->
+<script>
+  // Floating beans
+  const beansContainer = document.getElementById('beans');
+  for (let i = 0; i < 18; i++) {
+    const bean = document.createElement('div');
+    bean.classList.add('bean');
+    bean.style.left = Math.random() * 100 + '%';
+    bean.style.animationDuration = (8 + Math.random() * 14) + 's';
+    bean.style.animationDelay = (Math.random() * 12) + 's';
+    bean.style.width = (8 + Math.random() * 10) + 'px';
+    bean.style.height = (12 + Math.random() * 14) + 'px';
+    bean.style.opacity = (0.05 + Math.random() * 0.15).toString();
+    beansContainer.appendChild(bean);
+  }
+
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Menu filter
+  function filterMenu(cat, btn) {
+    document.querySelectorAll('.menu-tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.menu-item').forEach(item => {
+      if (cat === 'all' || item.dataset.cat === cat) {
+        item.style.display = '';
+        item.style.animation = 'heroFadeIn .4s ease forwards';
+      } else {
+        item.style.display = 'none';
+      }
+    });
+  }
+
+  // Form handler
+  function handleForm(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('button[type="submit"]');
+    btn.textContent = '✅ ¡Mensaje enviado! Pronto te contactaremos';
+    btn.style.background = '#2EBD6A';
+    btn.disabled = true;
+    setTimeout(() => {
+      btn.textContent = 'Enviar Mensaje ☕';
+      btn.style.background = '';
+      btn.disabled = false;
+      e.target.reset();
+    }, 3500);
+  }
+
+  // Active nav on scroll
+  const sections = document.querySelectorAll('section[id]');
+  window.addEventListener('scroll', () => {
+    const scrollY = window.scrollY;
+    sections.forEach(sec => {
+      const top = sec.offsetTop - 100;
+      const h = sec.offsetHeight;
+      const id = sec.getAttribute('id');
+      const link = document.querySelector(`.nav-links a[href="#${id}"]`);
+      if (link) {
+        if (scrollY >= top && scrollY < top + h) {
+          document.querySelectorAll('.nav-links a').forEach(a => a.style.color = '');
+          link.style.color = 'var(--cafe-gold)';
+        }
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
